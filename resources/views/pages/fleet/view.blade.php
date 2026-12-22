@@ -190,6 +190,11 @@
 
                     if (!response.ok) {
                         console.error('Failed to fetch PDF:', response.status, response.statusText);
+                        if (response.status === 429) {
+                            alert('+++ Munitorum Rate Decree +++\r\nThe export quota is exhausted, Commander. The Machine Spirit must cool its reactors before another PDF can be forged. Wait a minute, then renew your request.');
+                            return;
+                        }
+
                         alert('+++ Vox Interruption +++\r\nData-slate request denied. The Machine Spirit refuses to yield the PDF. Review fleet data and renew the request.');
                         return;
                     }
@@ -199,7 +204,8 @@
                     const downloadLink = document.createElement('a');
 
                     downloadLink.href = url;
-                    downloadLink.download = 'fleet-builder.pdf';
+                    const filename = @json(collect([$fleet->name, $fleet->faction?->name, $fleet->points])->filter(fn ($value) => $value !== null && $value !== '')->implode(' ') . ($fleet->user?->name ? ' by ' . $fleet->user->name : ''));
+                    downloadLink.download = `${filename.replace(/[<>:"/\\|?*\x00-\x1F]/g, '').trim() || 'fleet'}.pdf`;
                     document.body.appendChild(downloadLink);
                     downloadLink.click();
                     downloadLink.remove();

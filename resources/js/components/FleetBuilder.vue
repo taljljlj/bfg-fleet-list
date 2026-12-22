@@ -30,6 +30,16 @@ import {reactive, inject, computed, onMounted, watch} from 'vue';
     // Computed properties
     const fleetPoints = computed(() => state.fleet.points);
     const selectedFactionId = computed(() => state.fleet.faction_id);
+    const exportFilename = computed(() => {
+        const factionName = state.factions.find(faction => faction.id === state.fleet.faction_id)?.name;
+        const authorName = state.fleet.user?.name;
+        const filename = [state.fleet.name, factionName, state.fleet.points]
+            .filter(value => value !== null && value !== undefined && value !== '')
+            .join(' ')
+            + (authorName ? ` by ${authorName}` : '');
+
+        return `${filename.replace(/[<>:"/\\|?*\x00-\x1F]/g, '').trim() || 'fleet'}.pdf`;
+    });
     const fleetName = computed({
         get: () => state.fleet.name,
         set: (value) => {
@@ -190,7 +200,12 @@ import {reactive, inject, computed, onMounted, watch} from 'vue';
           method: 'GET'
         });
 
-        if (response.status !== 200) {
+        if (response.status === 429) {
+            alert('+++ Munitorum Rate Decree +++\r\nThe export quota is exhausted, Commander. The Machine Spirit must cool its reactors before another PDF can be forged. Wait a minute, then renew your request.');
+            return;
+        }
+
+        if (!response.ok) {
             console.error('Failed to fetch PDF:', response.status, response.statusText);
             alert('+++ Vox Interruption +++\r\nData-slate request denied. The Machine Spirit refuses to yield the PDF. Review fleet data and renew the request.');
             return;
@@ -200,7 +215,7 @@ import {reactive, inject, computed, onMounted, watch} from 'vue';
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'fleet-builder.pdf';
+        a.download = exportFilename.value;
         document.body.appendChild(a);
         a.click();
         a.remove();
