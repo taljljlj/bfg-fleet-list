@@ -16,12 +16,9 @@ class ShipResource extends JsonResource
 
         return [
             'fleet_ship_id' => $entry->id,
-            'ship_id' => $this->id,
-            'faction_id' => $this->faction_id,
             'name' => $entry->name,
             'class' => $this->class,
             'type' => $this->type,
-            'img_url' => $this->img_url,
             'squadron_counter' => $entry->squadron_counter,
             'unit_points' => $entry->points,
             'points' => $entry->squadron_points ?? $entry->points,

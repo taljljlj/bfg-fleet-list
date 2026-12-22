@@ -12,8 +12,6 @@ class CommanderResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'fleet_commander_id' => $this->pivot->id,
-            'commander_id' => $this->id,
             'name' => $this->name,
             'leadership' => $this->leadership,
             'points' => $this->pivot->points,
