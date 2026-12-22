@@ -1,7 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\V1\FleetController;
 use App\Http\Controllers\FleetBuilderController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -33,4 +33,8 @@ Route::prefix('{fleet}')
         });
         Route::delete('/delete/', [FleetBuilderController::class, 'destroyApi'])->name('api.builder.delete');
         Route::get('/export-pdf/', [FleetBuilderController::class, 'getFleetAsPdf']);
+});
+
+Route::prefix('v1')->group(function () {
+    Route::get('/fleets/{fleet}', [FleetController::class, 'show']);
 });
