@@ -16,7 +16,7 @@ class FleetResource extends JsonResource
             'name' => $this->name,
             'points' => $this->points,
             'faction' => $this->faction?->only('name'),
-            'fleet_list' => $this->fleetList?->only('name'),
+            'fleet_list' => $this->fleetList?->only('name', 'attack_rating'),
             'commanders' => CommanderResource::collection($this->commanders),
             'ships' => ShipResource::collection($this->ships),
         ];

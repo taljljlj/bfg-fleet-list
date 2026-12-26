@@ -423,5 +423,10 @@
         "name": "Commander Ld 5",
         "text": "Commander: use Space Marine Ld table",
         "text_long": "Ship has a Space Marine commander assigned, when rolling for leadership roll against Space Marine leadership table."
+    },
+    {
+        "name": "Fleet Attack Rating",
+        "text": "Commander: Fleet rating is 4",
+        "text_long": "A fleet led by Yriel has an attack rating of 4, even if it includes Craftworld vessels."
     }
 ]

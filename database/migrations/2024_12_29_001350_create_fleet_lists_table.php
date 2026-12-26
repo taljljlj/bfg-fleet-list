@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->foreignId('faction_id')->constrained('factions');
+            $table->smallInteger('attack_rating');
         });
     }
 
